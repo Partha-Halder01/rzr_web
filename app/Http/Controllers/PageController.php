@@ -50,6 +50,7 @@ class PageController extends Controller
 
         $categories = Category::where('is_active', true)
             ->orderBy('sort_order')
+            ->withCount('products')
             ->get();
 
         return view('products.category', compact('category', 'products', 'categories'));
